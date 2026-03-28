@@ -1,0 +1,572 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Poudre Industrie Maroc — Simulations Techniques</title>
+<link href="https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300&family=Barlow+Condensed:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#0B2545;
+  --navy2:#122B55;
+  --orange:#E8600A;
+  --orange2:#FF6B1A;
+  --paper:#F4F6F9;
+  --surface:#FFFFFF;
+  --rule:#DDE2EA;
+  --text:#1A1F2E;
+  --muted:#6B7385;
+  --light:#EEF2F7;
+}
+body{
+  font-family:'Barlow',sans-serif;
+  background:var(--paper);
+  color:var(--text);
+  min-height:100vh;
+}
+
+/* ─── NAV ─── */
+nav{
+  background:var(--navy);
+  padding:0 40px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  height:64px;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 20px rgba(0,0,0,0.25);
+}
+.nav-logo{display:flex;align-items:center;gap:12px;}
+.logo-mark{
+  width:40px;height:40px;
+  background:var(--orange);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Barlow Condensed',sans-serif;
+  font-weight:700;font-size:18px;color:#fff;letter-spacing:1px;
+}
+.logo-text{display:flex;flex-direction:column;gap:0px;}
+.logo-text .top{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:#fff;letter-spacing:0.05em;line-height:1;}
+.logo-text .bot{font-size:9px;color:rgba(255,255,255,0.4);letter-spacing:0.12em;text-transform:uppercase;line-height:1;margin-top:3px;}
+.nav-links{display:flex;gap:28px;align-items:center;}
+.nav-links a{
+  font-size:12px;font-weight:500;color:rgba(255,255,255,0.55);
+  text-decoration:none;letter-spacing:0.05em;text-transform:uppercase;
+  transition:color 0.2s;
+}
+.nav-links a:hover{color:#fff;}
+.nav-cta{
+  background:var(--orange);color:#fff;
+  font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  padding:9px 20px;text-decoration:none;
+  transition:background 0.2s;
+}
+.nav-cta:hover{background:var(--orange2);}
+
+/* ─── HERO ─── */
+.hero{
+  background:var(--navy);
+  padding:72px 40px 64px;
+  position:relative;overflow:hidden;
+}
+.hero-bg-lines{
+  position:absolute;inset:0;pointer-events:none;
+  background:
+    repeating-linear-gradient(90deg,rgba(255,255,255,0.03) 0px,rgba(255,255,255,0.03) 1px,transparent 1px,transparent 60px),
+    repeating-linear-gradient(0deg,rgba(255,255,255,0.02) 0px,rgba(255,255,255,0.02) 1px,transparent 1px,transparent 60px);
+}
+.hero-accent{
+  position:absolute;left:0;top:0;bottom:0;width:4px;
+  background:linear-gradient(180deg,var(--orange),transparent);
+}
+.hero-inner{max-width:960px;margin:0 auto;position:relative;}
+.hero-eyebrow{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(232,96,10,0.15);border:1px solid rgba(232,96,10,0.3);
+  padding:6px 14px;margin-bottom:22px;
+}
+.hero-eyebrow span{font-size:10px;font-weight:600;color:var(--orange);letter-spacing:0.15em;text-transform:uppercase;}
+.hero-dot{width:5px;height:5px;background:var(--orange);border-radius:50%;animation:pulse 2s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.4;}}
+.hero-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:58px;font-weight:700;color:#fff;
+  line-height:1.0;letter-spacing:-0.5px;
+  margin-bottom:10px;
+}
+.hero-title em{color:var(--orange);font-style:normal;}
+.hero-subtitle{
+  font-size:16px;color:rgba(255,255,255,0.55);font-weight:300;
+  line-height:1.6;margin-bottom:36px;max-width:520px;
+}
+.hero-stats{display:flex;gap:40px;flex-wrap:wrap;}
+.stat{display:flex;flex-direction:column;gap:3px;}
+.stat-val{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:32px;font-weight:700;color:var(--orange);line-height:1;
+}
+.stat-label{font-size:11px;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase;}
+
+/* ─── INTRO BANNER ─── */
+.intro-banner{background:var(--orange);padding:14px 40px;}
+.intro-inner{max-width:960px;margin:0 auto;display:flex;align-items:center;gap:16px;}
+.intro-banner p{font-size:13px;color:#fff;font-weight:500;line-height:1.5;}
+.intro-banner strong{font-weight:700;}
+
+/* ─── MAIN ─── */
+.main{max-width:960px;margin:0 auto;padding:48px 24px 64px;}
+
+.sec-head{margin-bottom:28px;}
+.sec-eyebrow{
+  font-size:10px;font-weight:600;color:var(--orange);
+  letter-spacing:0.18em;text-transform:uppercase;margin-bottom:6px;
+  display:flex;align-items:center;gap:10px;
+}
+.sec-eyebrow::before{content:'';width:24px;height:2px;background:var(--orange);}
+.sec-title{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:700;color:var(--navy);letter-spacing:-0.3px;}
+.sec-sub{font-size:14px;color:var(--muted);margin-top:4px;font-weight:300;}
+
+/* ─── SIMULATION CARDS ─── */
+.sim-cards{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-bottom:52px;}
+.sim-card{
+  background:var(--surface);
+  border:1px solid var(--rule);
+  text-decoration:none;color:var(--text);
+  display:flex;flex-direction:column;
+  transition:box-shadow 0.2s,transform 0.15s;
+  overflow:hidden;
+}
+.sim-card:hover{
+  box-shadow:0 8px 32px rgba(11,37,69,0.12);
+  transform:translateY(-3px);
+}
+.sim-card-top{padding:26px 26px 20px;flex:1;}
+.sim-num{
+  font-size:10px;font-weight:600;color:var(--orange);
+  letter-spacing:0.15em;text-transform:uppercase;margin-bottom:10px;
+  display:flex;align-items:center;gap:8px;
+}
+.sim-num::before{content:'';width:16px;height:2px;background:var(--orange);}
+.sim-title{
+  font-family:'Barlow Condensed',sans-serif;
+  font-size:24px;font-weight:700;color:var(--navy);
+  line-height:1.2;margin-bottom:6px;
+}
+.sim-desc{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:18px;font-weight:300;}
+.feat-list{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.feat-list li{
+  display:flex;align-items:flex-start;gap:9px;
+  font-size:12px;color:var(--text);line-height:1.5;
+}
+.feat-list .chk{
+  width:16px;height:16px;background:var(--navy);
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;margin-top:1px;
+}
+.feat-list .chk svg{width:9px;height:9px;fill:#fff;}
+.sim-footer{
+  padding:16px 26px;
+  border-top:1px solid var(--rule);
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--light);
+}
+.sim-tag{
+  font-size:10px;font-weight:600;color:var(--navy);
+  letter-spacing:0.08em;text-transform:uppercase;
+}
+.sim-cta{
+  display:inline-flex;align-items:center;gap:6px;
+  background:var(--orange);color:#fff;
+  font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  padding:8px 16px;text-decoration:none;
+  transition:background 0.2s;
+}
+.sim-card:hover .sim-cta{background:var(--orange2);}
+.sim-cta svg{width:12px;height:12px;fill:#fff;}
+
+/* ─── EXPERTISE ─── */
+.expertise{
+  background:var(--navy);
+  padding:48px 40px;
+  margin-bottom:0;
+}
+.exp-inner{max-width:960px;margin:0 auto;}
+.exp-head{margin-bottom:32px;}
+.exp-eyebrow{font-size:10px;font-weight:600;color:var(--orange);letter-spacing:0.18em;text-transform:uppercase;margin-bottom:6px;display:flex;align-items:center;gap:10px;}
+.exp-eyebrow::before{content:'';width:24px;height:2px;background:var(--orange);}
+.exp-title{font-family:'Barlow Condensed',sans-serif;font-size:32px;font-weight:700;color:#fff;}
+.sectors{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;}
+.sector{
+  background:rgba(255,255,255,0.06);
+  border:1px solid rgba(255,255,255,0.08);
+  padding:18px 16px;
+  transition:background 0.2s,border-color 0.2s;
+}
+.sector:hover{background:rgba(232,96,10,0.12);border-color:rgba(232,96,10,0.3);}
+.sector-icon{font-size:20px;margin-bottom:10px;}
+.sector-name{font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:600;color:#fff;line-height:1.2;margin-bottom:4px;}
+.sector-sub{font-size:11px;color:rgba(255,255,255,0.4);line-height:1.5;}
+
+/* ─── WHY ─── */
+.why{padding:48px 40px;background:var(--surface);border-top:3px solid var(--orange);}
+.why-inner{max-width:960px;margin:0 auto;}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px;}
+.why-card{padding:22px;border:1px solid var(--rule);}
+.why-icon{
+  width:36px;height:36px;background:var(--orange);
+  display:flex;align-items:center;justify-content:center;
+  margin-bottom:14px;
+}
+.why-icon svg{width:18px;height:18px;fill:#fff;}
+.why-title{font-family:'Barlow Condensed',sans-serif;font-size:17px;font-weight:700;color:var(--navy);margin-bottom:6px;}
+.why-text{font-size:12px;color:var(--muted);line-height:1.65;font-weight:300;}
+
+/* ─── CTA BAND ─── */
+.cta-band{
+  background:linear-gradient(135deg,var(--navy),var(--navy2));
+  padding:40px 40px;
+  display:flex;align-items:center;justify-content:space-between;
+  gap:24px;flex-wrap:wrap;
+}
+.cta-band-inner{max-width:960px;margin:0 auto;width:100%;display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;}
+.cta-band-text .title{font-family:'Barlow Condensed',sans-serif;font-size:28px;font-weight:700;color:#fff;margin-bottom:4px;}
+.cta-band-text .sub{font-size:13px;color:rgba(255,255,255,0.5);font-weight:300;}
+.cta-band-actions{display:flex;gap:12px;flex-wrap:wrap;}
+.btn-primary{
+  background:var(--orange);color:#fff;
+  font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  padding:13px 28px;text-decoration:none;display:inline-block;
+  transition:background 0.2s;
+}
+.btn-primary:hover{background:var(--orange2);}
+.btn-ghost{
+  background:transparent;color:#fff;
+  border:1px solid rgba(255,255,255,0.3);
+  font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  padding:13px 28px;text-decoration:none;display:inline-block;
+  transition:border-color 0.2s,background 0.2s;
+}
+.btn-ghost:hover{border-color:#fff;background:rgba(255,255,255,0.05);}
+
+/* ─── FOOTER ─── */
+footer{background:#07182D;padding:32px 40px;}
+.footer-inner{max-width:960px;margin:0 auto;}
+.footer-top{display:flex;gap:40px;margin-bottom:24px;flex-wrap:wrap;}
+.footer-logo{display:flex;align-items:center;gap:12px;margin-bottom:10px;}
+.footer-logo .mark{width:36px;height:36px;background:var(--orange);display:flex;align-items:center;justify-content:center;font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:16px;color:#fff;}
+.footer-logo .name{font-family:'Barlow Condensed',sans-serif;font-weight:700;font-size:15px;color:#fff;}
+.footer-tagline{font-size:11px;color:rgba(255,255,255,0.3);line-height:1.6;max-width:220px;}
+.footer-col{flex:1;min-width:160px;}
+.footer-col-title{font-size:10px;font-weight:600;color:var(--orange);letter-spacing:0.15em;text-transform:uppercase;margin-bottom:12px;}
+.footer-col p{font-size:12px;color:rgba(255,255,255,0.45);line-height:1.8;}
+.footer-col a{font-size:12px;color:rgba(255,255,255,0.45);text-decoration:none;display:block;line-height:1.8;transition:color 0.2s;}
+.footer-col a:hover{color:var(--orange);}
+.footer-divider{height:1px;background:rgba(255,255,255,0.06);margin-bottom:18px;}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;}
+.footer-copy{font-size:11px;color:rgba(255,255,255,0.2);}
+.footer-site{font-size:11px;color:rgba(255,255,255,0.3);text-decoration:none;transition:color 0.2s;}
+.footer-site:hover{color:var(--orange);}
+
+@media(max-width:700px){
+  nav{padding:0 16px;}
+  .nav-links{display:none;}
+  .hero{padding:48px 20px 40px;}
+  .hero-title{font-size:36px;}
+  .hero-stats{gap:24px;}
+  .main{padding:36px 16px 48px;}
+  .sim-cards{grid-template-columns:1fr;}
+  .sectors{grid-template-columns:1fr 1fr;}
+  .why-grid{grid-template-columns:1fr;}
+  .expertise,.why,.cta-band{padding:36px 20px;}
+  .footer{padding:28px 20px;}
+  .footer-top{flex-direction:column;gap:24px;}
+  .cta-band-inner{flex-direction:column;align-items:flex-start;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="logo-mark">PIM</div>
+    <div class="logo-text">
+      <span class="top">Poudre Industrie</span>
+      <span class="bot">Maroc · Équipements industriels</span>
+    </div>
+  </div>
+  <div class="nav-links">
+    <a href="https://www.poudreindustrie.ma/air-comprime.php" target="_blank">Air comprimé</a>
+    <a href="https://www.poudreindustrie.ma/instrumentations.php" target="_blank">Instrumentation</a>
+    <a href="https://www.poudreindustrie.ma/services.php" target="_blank">Services</a>
+    <a href="https://www.poudreindustrie.ma/contact.php" target="_blank" class="nav-cta">Demander un devis</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg-lines"></div>
+  <div class="hero-accent"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <div class="hero-dot"></div>
+      <span>Outils d'aide à la décision — Exclusif client</span>
+    </div>
+    <div class="hero-title">
+      Simulations<br><em>Techniques</em><br>Interactives
+    </div>
+    <div class="hero-subtitle">
+      Évaluez le retour sur investissement de vos équipements industriels avec des paramètres réels, modifiables en temps réel.
+    </div>
+    <div class="hero-stats">
+      <div class="stat"><div class="stat-val">3</div><div class="stat-label">Simulations disponibles</div></div>
+      <div class="stat"><div class="stat-val">100%</div><div class="stat-label">Paramètres modifiables</div></div>
+      <div class="stat"><div class="stat-val">ROI</div><div class="stat-label">Calculé en temps réel</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- INTRO BANNER -->
+<div class="intro-banner">
+  <div class="intro-inner">
+    <p><strong>Comment utiliser ces outils :</strong> Entrez vos chiffres réels (prix, heures d'utilisation, coûts de maintenance) — les graphiques et le retour sur investissement se recalculent instantanément. Idéal en réunion ou lors d'un audit d'équipement.</p>
+  </div>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+  <div class="sec-head">
+    <div class="sec-eyebrow">Nos simulations</div>
+    <div class="sec-title">Choisissez votre analyse</div>
+    <div class="sec-sub">Trois outils conçus pour justifier vos investissements avec des données précises</div>
+  </div>
+
+  <div class="sim-cards">
+
+    <!-- CARD 1 : SÉCHEURS -->
+    <a class="sim-card" href="simulation_roi_secheurs.html">
+      <div class="sim-card-top">
+        <div class="sim-num">Simulation 01 · Air comprimé</div>
+        <div class="sim-title">Sécheur Frigorifique<br>vs Adsorption</div>
+        <div class="sim-desc">Comparez le coût total de possession des deux technologies de séchage d'air sur 10 ans. Identifiez le point de rentabilité exact selon votre usage.</div>
+        <ul class="feat-list">
+          <li>
+            <span class="chk"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+            Coût électricité calculé selon vos heures réelles
+          </li>
+          <li>
+            <span class="chk"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+            Graphique d'amortissement cumulé sur 10 ans
+          </li>
+          <li>
+            <span class="chk"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+            Point de rentabilité affiché automatiquement
+          </li>
+          <li>
+            <span class="chk"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+            Inconvénients techniques de chaque solution
+          </li>
+        </ul>
+      </div>
+      <div class="sim-footer">
+        <span class="sim-tag">Industrie · BTP · Énergie</span>
+        <span class="sim-cta">
+          Lancer la simulation
+          <svg viewBox="0 0 12 12"><path d="M2 6h8M7 3l3 3-3 3" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- CARD 2 : POMPES -->
+    <a class="sim-card" href="etude_KMB_vs_NKL.html">
+      <div class="sim-card-top">
+        <div class="sim-num">Simulation 02 · Pompes industrielles</div>
+        <div class="sim-title">Pompe KMB<br>vs NKL Dickow</div>
+        <div class="sim-desc">Étude technico-commerciale complète entre la pompe à couplage magnétique (KMB) et la pompe centrifuge standard (NKL). 5 onglets d'analyse.</div>
+        <ul class="feat-list">
+          <li>
+            <span class="chk"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+            Comparatif technique sur 10 critères pondérés
+          </li>
+          <li>
+            <span class="chk"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+            Matrice d'applications par secteur industriel
+          </li>
+          <li>
+            <span class="chk"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+            Simulation ROI maintenance ajustable
+          </li>
+          <li>
+            <span class="chk"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+            Recommandation finale + scoring 10 critères
+          </li>
+        </ul>
+      </div>
+      <div class="sim-footer">
+        <span class="sim-tag">Oil & Gas · Chimie · BTP</span>
+        <span class="sim-cta">
+          Lancer l'étude
+          <svg viewBox="0 0 12 12"><path d="M2 6h8M7 3l3 3-3 3" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+    </a>
+
+    <!-- CARD 3 : DICKOW HYDROCARBURES -->
+    <a class="sim-card" href="dickow_hydrocarbures_simulation.html">
+      <div class="sim-card-top">
+        <div class="sim-num">Simulation 03 · Pompes Hydrocarbures</div>
+        <div class="sim-title">Pompe HZMR<br>vs HZS Dickow</div>
+        <div class="sim-desc">Étude comparative complète des pompes Dickow pour dépôts d'hydrocarbures. Analyse technique, matrice d'applications et simulation ROI maintenance.</div>
+        <ul class="feat-list">
+          <li>
+            <span class="chk"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+            Comparatif radar sur critères techniques pondérés
+          </li>
+          <li>
+            <span class="chk"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+            Matrice d'applications par type de fluide
+          </li>
+          <li>
+            <span class="chk"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+            Simulation ROI maintenance ajustable
+          </li>
+          <li>
+            <span class="chk"><svg viewBox="0 0 10 8"><path d="M1 4l3 3 5-6" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg></span>
+            Recommandation par scénario d'utilisation
+          </li>
+        </ul>
+      </div>
+      <div class="sim-footer">
+        <span class="sim-tag">Oil & Gas · Dépôts · Pétrochimie</span>
+        <span class="sim-cta">
+          Lancer l'étude
+          <svg viewBox="0 0 12 12"><path d="M2 6h8M7 3l3 3-3 3" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </span>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- WHY -->
+  <div class="sec-head">
+    <div class="sec-eyebrow">Pourquoi ces outils</div>
+    <div class="sec-title">Décidez avec des chiffres, pas des suppositions</div>
+  </div>
+
+</div>
+
+<!-- WHY CARDS -->
+<div class="why">
+  <div class="why-inner">
+    <div class="why-grid">
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="why-title">Paramètres 100% modifiables</div>
+        <div class="why-text">Entrez vos prix d'achat réels, vos coûts de maintenance, vos heures d'utilisation. Chaque simulation est personnalisée à votre installation.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <div class="why-title">Résultats en temps réel</div>
+        <div class="why-text">Les graphiques, le ROI et le point de rentabilité se recalculent instantanément à chaque modification. Idéal pour les réunions techniques.</div>
+      </div>
+      <div class="why-card">
+        <div class="why-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div class="why-title">Données issues des fiches fabricant</div>
+        <div class="why-text">Les données techniques sont extraites directement des documentations officielles Dickow Pumpen et des normes ISO 2858 / DIN EN 733.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERTISE -->
+<div class="expertise">
+  <div class="exp-inner">
+    <div class="exp-head">
+      <div class="exp-eyebrow">Nos secteurs d'activité</div>
+      <div class="exp-title">Nous intervenons dans tous les secteurs industriels</div>
+    </div>
+    <div class="sectors">
+      <div class="sector">
+        <div class="sector-icon">🏗️</div>
+        <div class="sector-name">BTP & Cimenterie</div>
+        <div class="sector-sub">Centrales à béton, équipements chantier</div>
+      </div>
+      <div class="sector">
+        <div class="sector-icon">🛢️</div>
+        <div class="sector-name">Pétrole & Gaz</div>
+        <div class="sector-sub">Hydrocarbures, bras de chargement, GPL</div>
+      </div>
+      <div class="sector">
+        <div class="sector-icon">🌾</div>
+        <div class="sector-name">Agroalimentaire</div>
+        <div class="sector-sub">Moulins, silos, unités Animal Feed</div>
+      </div>
+      <div class="sector">
+        <div class="sector-icon">⚗️</div>
+        <div class="sector-name">Chimie & Pharma</div>
+        <div class="sector-sub">Instrumentation, vannes, pompes chimiques</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA BAND -->
+<div class="cta-band">
+  <div class="cta-band-inner">
+    <div class="cta-band-text">
+      <div class="title">Une question sur votre projet ?</div>
+      <div class="sub">Notre équipe technique vous répond sous 24h · Devis gratuit</div>
+    </div>
+    <div class="cta-band-actions">
+      <a href="https://wa.me/+212664616099" target="_blank" class="btn-primary">WhatsApp · 06 64 61 60 99</a>
+      <a href="https://www.poudreindustrie.ma/contact.php" target="_blank" class="btn-ghost">Formulaire de contact</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">
+          <div class="mark">PIM</div>
+          <div class="name">Poudre Industrie Maroc</div>
+        </div>
+        <div class="footer-tagline">Fournisseur technique industriel de référence au Maroc — équipements, instrumentation et solutions clés en main.</div>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Contact</div>
+        <p>+212 664 616 099</p>
+        <p>+212 678 797 396</p>
+        <a href="https://www.poudreindustrie.ma" target="_blank">www.poudreindustrie.ma</a>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Adresse</div>
+        <p>13 Rue Ahmed El Majjati<br>Rés. Les Alpes, 1er Étg N°8<br>Casablanca — Maroc</p>
+      </div>
+      <div class="footer-col">
+        <div class="footer-col-title">Produits</div>
+        <a href="https://www.poudreindustrie.ma/air-comprime.php" target="_blank">Air comprimé</a>
+        <a href="https://www.poudreindustrie.ma/instrumentations.php" target="_blank">Instrumentation</a>
+        <a href="https://www.poudreindustrie.ma/industrial-valves.php" target="_blank">Vannes industrielles</a>
+        <a href="https://www.poudreindustrie.ma/bras-chargements-hydrocarbures.php" target="_blank">Hydrocarbures</a>
+      </div>
+    </div>
+    <div class="footer-divider"></div>
+    <div class="footer-bottom">
+      <span class="footer-copy">© 2026 Poudre Industrie Maroc · Document confidentiel · Non contractuel</span>
+      <a href="https://www.poudreindustrie.ma" target="_blank" class="footer-site">poudreindustrie.ma ↗</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

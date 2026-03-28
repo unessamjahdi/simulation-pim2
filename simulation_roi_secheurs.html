@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ROI Sécheurs Industriels — Poudre Industrie Maroc</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<style>
+  :root {
+    --bg: #F5F2EC;
+    --surface: #FDFCF9;
+    --border: #D8D3C8;
+    --border-strong: #B8B0A0;
+    --text: #1A1714;
+    --muted: #7A7368;
+    --accent-blue: #1A4A8A;
+    --accent-green: #0D6B4A;
+    --accent-red: #8A2A1A;
+    --accent-amber: #7A4A0A;
+    --blue-light: #E8EFF8;
+    --green-light: #E0F0EA;
+    --red-light: #F5E8E5;
+    --amber-light: #F5EDE0;
+    --frigo: #2563EB;
+    --ads: #059669;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Mono', monospace;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    padding: 0;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--text);
+    color: var(--bg);
+    padding: 20px 32px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom: 2px solid var(--border-strong);
+  }
+  .header-brand { display: flex; flex-direction: column; gap: 2px; }
+  .header-brand .co { font-size: 10px; letter-spacing: 0.15em; opacity: 0.5; text-transform: uppercase; }
+  .header-brand .title { font-family: 'Fraunces', serif; font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .header-tag {
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid rgba(255,255,255,0.25);
+    padding: 6px 14px;
+    opacity: 0.7;
+  }
+
+  /* LAYOUT */
+  .container { max-width: 1100px; margin: 0 auto; padding: 32px 24px; }
+
+  /* SECTION LABEL */
+  .sec-label {
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .sec-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+
+  /* PRODUCT CARDS */
+  .products { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+
+  .prod-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    position: relative;
+    padding: 24px;
+  }
+  .prod-card.recommended {
+    border-color: var(--accent-green);
+    border-width: 2px;
+  }
+  .rec-badge {
+    position: absolute;
+    top: -1px; right: 20px;
+    background: var(--accent-green);
+    color: white;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 4px 10px;
+  }
+  .prod-type {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .prod-name {
+    font-family: 'Fraunces', serif;
+    font-size: 20px;
+    font-weight: 600;
+    margin-bottom: 16px;
+    line-height: 1.2;
+  }
+  .prod-price {
+    font-size: 28px;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .prod-price .currency { font-size: 14px; opacity: 0.5; }
+  .prod-subtitle { font-size: 11px; color: var(--muted); margin-bottom: 20px; }
+
+  .prod-metrics { border-top: 1px solid var(--border); padding-top: 16px; display: flex; flex-direction: column; gap: 10px; }
+  .metric-line { display: flex; justify-content: space-between; align-items: baseline; font-size: 11px; }
+  .metric-line .key { color: var(--muted); }
+  .metric-line .val { font-weight: 500; }
+  .val-green { color: var(--accent-green); }
+  .val-red { color: var(--accent-red); }
+  .val-blue { color: var(--accent-blue); }
+
+  /* INCONVENIENTS */
+  .cons-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 32px; }
+  .cons-box {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+  .cons-box-title { font-size: 10px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); margin-bottom: 14px; }
+  .cons-item { display: flex; gap: 10px; align-items: flex-start; margin-bottom: 8px; }
+  .cons-icon { font-size: 11px; margin-top: 1px; flex-shrink: 0; }
+  .cons-text { font-size: 12px; color: var(--text); line-height: 1.5; }
+
+  /* PARAMS TABLE */
+  .params-table {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    margin-bottom: 32px;
+  }
+  .params-table table { width: 100%; border-collapse: collapse; }
+  .params-table th {
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    font-weight: 400;
+    padding: 14px 20px;
+    text-align: left;
+    background: var(--bg);
+    border-bottom: 1px solid var(--border);
+  }
+  .params-table td {
+    padding: 14px 20px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+    vertical-align: middle;
+  }
+  .params-table tr:last-child td { border-bottom: none; }
+  .params-table input[type="number"] {
+    background: var(--bg);
+    border: 1px solid var(--border);
+    font-family: 'DM Mono', monospace;
+    font-size: 13px;
+    color: var(--text);
+    padding: 8px 12px;
+    width: 130px;
+    outline: none;
+    transition: border-color 0.15s;
+  }
+  .params-table input[type="number"]:focus { border-color: var(--accent-blue); }
+  .params-table input[type="number"]::-webkit-inner-spin-button { opacity: 1; }
+  .unit { font-size: 11px; color: var(--muted); margin-left: 6px; }
+
+  /* RESULTS */
+  .results-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 32px; }
+  .res-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 20px;
+  }
+  .res-card.highlight { background: var(--text); border-color: var(--text); }
+  .res-label { font-size: 9px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+  .res-card.highlight .res-label { color: rgba(255,255,255,0.5); }
+  .res-val { font-family: 'Fraunces', serif; font-size: 26px; font-weight: 600; line-height: 1; }
+  .res-card.highlight .res-val { color: #E8D5A0; }
+  .res-sub { font-size: 10px; color: var(--muted); margin-top: 6px; }
+  .res-card.highlight .res-sub { color: rgba(255,255,255,0.4); }
+
+  /* CHART */
+  .chart-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 24px;
+    margin-bottom: 32px;
+  }
+  .chart-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+  .chart-title { font-family: 'Fraunces', serif; font-size: 16px; font-weight: 300; font-style: italic; }
+  .chart-legend { display: flex; gap: 20px; }
+  .leg-item { display: flex; align-items: center; gap: 7px; font-size: 11px; color: var(--muted); }
+  .leg-sq { width: 10px; height: 10px; }
+  .chart-wrap { position: relative; width: 100%; height: 280px; }
+
+  /* CROSSOVER NOTE */
+  .crossover-note {
+    background: var(--green-light);
+    border: 1px solid #A8D5C0;
+    padding: 14px 20px;
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .note-icon { font-size: 14px; flex-shrink: 0; margin-top: 1px; }
+  .note-text { font-size: 12px; color: #0D4A34; line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    background: var(--text);
+    color: rgba(255,255,255,0.4);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    padding: 16px 32px;
+    text-align: center;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 700px) {
+    .products, .cons-grid, .results-grid { grid-template-columns: 1fr; }
+    header { flex-direction: column; gap: 12px; align-items: flex-start; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-brand">
+    <span class="co">Poudre Industrie Maroc</span>
+    <span class="title">Simulation ROI — Sécheurs d'air</span>
+  </div>
+  <span class="header-tag">Outil commercial interne</span>
+</header>
+
+<div class="container">
+
+  <!-- PRODUITS -->
+  <div class="sec-label">Comparatif produits</div>
+  <div class="products">
+    <div class="prod-card">
+      <div class="prod-type">Option A</div>
+      <div class="prod-name">Sécheur<br>frigorifique</div>
+      <div class="prod-price"><span class="currency">DH </span><span id="disp-prix-frigo">75 000</span></div>
+      <div class="prod-subtitle">Point de rosée : +3°C · Standard industriel</div>
+      <div class="prod-metrics">
+        <div class="metric-line"><span class="key">Consommation</span><span class="val val-red" id="disp-conso">4 kW/h</span></div>
+        <div class="metric-line"><span class="key">Coût élec. / an</span><span class="val val-red" id="disp-elec-an">—</span></div>
+        <div class="metric-line"><span class="key">Maintenance / an</span><span class="val" id="disp-maint-frigo">—</span></div>
+        <div class="metric-line"><span class="key">Efficacité séchage</span><span class="val">Standard</span></div>
+      </div>
+    </div>
+    <div class="prod-card recommended">
+      <div class="rec-badge">Recommandé</div>
+      <div class="prod-type">Option B</div>
+      <div class="prod-name">Sécheur<br>à adsorption</div>
+      <div class="prod-price"><span class="currency">DH </span><span id="disp-prix-ads">120 000</span></div>
+      <div class="prod-subtitle">Point de rosée : -40°C · Performance supérieure</div>
+      <div class="prod-metrics">
+        <div class="metric-line"><span class="key">Consommation</span><span class="val val-green">0 kW/h</span></div>
+        <div class="metric-line"><span class="key">Coût élec. / an</span><span class="val val-green">0 DH</span></div>
+        <div class="metric-line"><span class="key">Maintenance / an</span><span class="val" id="disp-maint-ads">—</span></div>
+        <div class="metric-line"><span class="key">Efficacité séchage</span><span class="val val-green">Supérieure</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- INCONVENIENTS -->
+  <div class="sec-label">Inconvénients à connaître</div>
+  <div class="cons-grid">
+    <div class="cons-box">
+      <div class="cons-box-title">Frigorifique</div>
+      <div class="cons-item"><span class="cons-icon">✗</span><span class="cons-text">Consomme 4 kW en continu — coût croissant avec les heures</span></div>
+      <div class="cons-item"><span class="cons-icon">✗</span><span class="cons-text">Point de rosée limité (+3°C) — inadapté aux process exigeants</span></div>
+      <div class="cons-item"><span class="cons-icon">✗</span><span class="cons-text">Risque de condensation en environnement froid</span></div>
+      <div class="cons-item"><span class="cons-icon">△</span><span class="cons-text">Moins adapté : pharma, agroalimentaire, peinture industrielle</span></div>
+    </div>
+    <div class="cons-box">
+      <div class="cons-box-title">Adsorption</div>
+      <div class="cons-item"><span class="cons-icon">✗</span><span class="cons-text">Investissement initial plus élevé de 45 000 DH</span></div>
+      <div class="cons-item"><span class="cons-icon">△</span><span class="cons-text">Remplacement du dessiccant requis périodiquement</span></div>
+      <div class="cons-item"><span class="cons-icon">△</span><span class="cons-text">Coût de maintenance légèrement supérieur</span></div>
+      <div class="cons-item"><span class="cons-icon">△</span><span class="cons-text">Encombrement plus important selon le modèle</span></div>
+    </div>
+  </div>
+
+  <!-- PARAMETRES -->
+  <div class="sec-label">Paramètres — modifiables</div>
+  <div class="params-table">
+    <table>
+      <thead>
+        <tr>
+          <th>Paramètre</th>
+          <th>Sécheur frigorifique</th>
+          <th>Sécheur adsorption</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Prix d'achat</td>
+          <td><input type="number" id="p-frigo" value="75000" min="0" step="1000"><span class="unit">DH</span></td>
+          <td><input type="number" id="p-ads" value="120000" min="0" step="1000"><span class="unit">DH</span></td>
+        </tr>
+        <tr>
+          <td>Consommation électrique</td>
+          <td><input type="number" id="kw-frigo" value="4" min="0" step="0.5"><span class="unit">kW/h</span></td>
+          <td><input type="number" id="kw-ads" value="0" min="0" step="0.5"><span class="unit">kW/h</span></td>
+        </tr>
+        <tr>
+          <td>Heures d'utilisation / jour</td>
+          <td colspan="2" style="text-align:center;"><input type="number" id="heures" value="16" min="1" max="24" step="1"><span class="unit">h/jour</span></td>
+        </tr>
+        <tr>
+          <td>Coût de l'électricité</td>
+          <td colspan="2" style="text-align:center;"><input type="number" id="cout-kw" value="1" min="0.1" step="0.1"><span class="unit">DH / kWh</span></td>
+        </tr>
+        <tr>
+          <td>Maintenance annuelle</td>
+          <td><input type="number" id="maint-frigo" value="2000" min="0" step="500"><span class="unit">DH/an</span></td>
+          <td><input type="number" id="maint-ads" value="4000" min="0" step="500"><span class="unit">DH/an</span></td>
+        </tr>
+        <tr>
+          <td>Durée d'analyse</td>
+          <td colspan="2" style="text-align:center;"><input type="number" id="annees" value="10" min="2" max="20" step="1"><span class="unit">ans</span></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- RESULTATS -->
+  <div class="sec-label">Résultats de la simulation</div>
+  <div class="results-grid">
+    <div class="res-card">
+      <div class="res-label">Coût élec. frigorifique / an</div>
+      <div class="res-val" id="r-elec-an">—</div>
+      <div class="res-sub">DH / année</div>
+    </div>
+    <div class="res-card">
+      <div class="res-label">Économie électricité / an</div>
+      <div class="res-val" id="r-eco-elec">—</div>
+      <div class="res-sub">DH économisés</div>
+    </div>
+    <div class="res-card">
+      <div class="res-label">Économie nette / an</div>
+      <div class="res-val" id="r-eco-nette">—</div>
+      <div class="res-sub">Élec. + différentiel maintenance</div>
+    </div>
+    <div class="res-card highlight">
+      <div class="res-label">Retour sur investissement</div>
+      <div class="res-val" id="r-roi">—</div>
+      <div class="res-sub" id="r-roi-sub">ans pour rentabiliser</div>
+    </div>
+  </div>
+
+  <!-- NOTE CROSSOVER -->
+  <div class="crossover-note" id="crossover-note">
+    <span class="note-icon">→</span>
+    <span class="note-text" id="note-text">Calcul en cours…</span>
+  </div>
+
+  <!-- GRAPHIQUE -->
+  <div class="chart-section">
+    <div class="chart-header">
+      <div class="chart-title">Coût total cumulé sur la période</div>
+      <div class="chart-legend">
+        <div class="leg-item"><span class="leg-sq" style="background:var(--frigo);"></span> Frigorifique</div>
+        <div class="leg-item"><span class="leg-sq" style="background:var(--ads);"></span> Adsorption</div>
+      </div>
+    </div>
+    <div class="chart-wrap"><canvas id="roiChart"></canvas></div>
+  </div>
+
+</div>
+
+<footer>Poudre Industrie Maroc — Simulation indicative · Tous paramètres modifiables · Non contractuelle</footer>
+
+<script>
+let chart;
+
+function fmt(n) { return Math.round(n).toLocaleString('fr-FR'); }
+
+function calc() {
+  const pf = +document.getElementById('p-frigo').value || 0;
+  const pa = +document.getElementById('p-ads').value || 0;
+  const kwf = +document.getElementById('kw-frigo').value || 0;
+  const kwa = +document.getElementById('kw-ads').value || 0;
+  const h = +document.getElementById('heures').value || 16;
+  const ckw = +document.getElementById('cout-kw').value || 1;
+  const mf = +document.getElementById('maint-frigo').value || 0;
+  const ma = +document.getElementById('maint-ads').value || 0;
+  const ans = +document.getElementById('annees').value || 10;
+
+  const elec_f = kwf * h * 365 * ckw;
+  const elec_a = kwa * h * 365 * ckw;
+  const eco_elec = elec_f - elec_a;
+  const eco_maint = mf - ma;
+  const eco_nette = eco_elec + eco_maint;
+  const diff_achat = pa - pf;
+
+  document.getElementById('r-elec-an').textContent = fmt(elec_f) + ' DH';
+  document.getElementById('r-eco-elec').textContent = fmt(eco_elec) + ' DH';
+  document.getElementById('r-eco-nette').textContent = fmt(eco_nette) + ' DH';
+  document.getElementById('disp-elec-an').textContent = fmt(elec_f) + ' DH';
+  document.getElementById('disp-maint-frigo').textContent = fmt(mf) + ' DH';
+  document.getElementById('disp-maint-ads').textContent = fmt(ma) + ' DH';
+  document.getElementById('disp-prix-frigo').textContent = fmt(pf);
+  document.getElementById('disp-prix-ads').textContent = fmt(pa);
+  document.getElementById('disp-conso').textContent = kwf + ' kW/h';
+
+  let roi_txt, roi_sub, note;
+  if (diff_achat <= 0) {
+    roi_txt = 'Immédiat';
+    roi_sub = 'Adsorption moins chère dès l\'achat';
+    note = 'Le sécheur à adsorption est rentable dès le premier jour avec ces paramètres.';
+  } else if (eco_nette <= 0) {
+    roi_txt = '∞';
+    roi_sub = 'Non rentable avec ces paramètres';
+    note = 'Avec ces paramètres, le surcoût d\'achat n\'est pas récupéré. Augmentez les heures d\'utilisation ou réduisez la maintenance de l\'adsorption.';
+  } else {
+    const roi = diff_achat / eco_nette;
+    roi_txt = roi.toFixed(1) + ' ans';
+    roi_sub = 'pour récupérer le surcoût de ' + fmt(diff_achat) + ' DH';
+    if (roi <= ans) {
+      note = `Point de rentabilité atteint à l'an ${roi.toFixed(1)}. Sur ${ans} ans, l'adsorption génère une économie totale de ${fmt(eco_nette * ans - diff_achat)} DH par rapport au frigorifique.`;
+    } else {
+      note = `Le point de rentabilité (${roi.toFixed(1)} ans) dépasse la période d'analyse de ${ans} ans. Envisagez d'allonger la durée ou de négocier un prix d'achat plus compétitif.`;
+    }
+  }
+  document.getElementById('r-roi').textContent = roi_txt;
+  document.getElementById('r-roi-sub').textContent = roi_sub;
+  document.getElementById('note-text').textContent = note;
+
+  const labels = Array.from({length: ans + 1}, (_, i) => i === 0 ? 'Achat' : 'An ' + i);
+  const data_f = labels.map((_, i) => pf + i * (elec_f + mf));
+  const data_a = labels.map((_, i) => pa + i * (elec_a + ma));
+
+  if (chart) {
+    chart.data.labels = labels;
+    chart.data.datasets[0].data = data_f;
+    chart.data.datasets[1].data = data_a;
+    chart.update();
+  } else {
+    chart = new Chart(document.getElementById('roiChart'), {
+      type: 'line',
+      data: {
+        labels,
+        datasets: [
+          {
+            label: 'Frigorifique',
+            data: data_f,
+            borderColor: '#2563EB',
+            backgroundColor: 'rgba(37,99,235,0.07)',
+            tension: 0.3,
+            fill: true,
+            pointRadius: 3,
+            pointBackgroundColor: '#2563EB',
+            borderWidth: 2,
+          },
+          {
+            label: 'Adsorption',
+            data: data_a,
+            borderColor: '#059669',
+            backgroundColor: 'rgba(5,150,105,0.07)',
+            tension: 0.3,
+            fill: true,
+            pointRadius: 3,
+            pointBackgroundColor: '#059669',
+            borderWidth: 2,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        maintainAspectRatio: false,
+        plugins: {
+          legend: { display: false },
+          tooltip: {
+            callbacks: {
+              label: ctx => ' ' + ctx.dataset.label + ' : ' + Math.round(ctx.raw).toLocaleString('fr-FR') + ' DH'
+            }
+          }
+        },
+        scales: {
+          y: {
+            ticks: {
+              callback: v => (v / 1000).toFixed(0) + 'k DH',
+              font: { family: 'DM Mono', size: 11 },
+              color: '#7A7368'
+            },
+            grid: { color: 'rgba(100,90,80,0.1)' },
+            border: { color: 'rgba(100,90,80,0.2)' }
+          },
+          x: {
+            ticks: {
+              font: { family: 'DM Mono', size: 10 },
+              color: '#7A7368',
+              autoSkip: false,
+              maxRotation: 0
+            },
+            grid: { display: false },
+            border: { color: 'rgba(100,90,80,0.2)' }
+          }
+        }
+      }
+    });
+  }
+}
+
+document.querySelectorAll('input').forEach(inp => inp.addEventListener('input', calc));
+calc();
+</script>
+</body>
+</html>
